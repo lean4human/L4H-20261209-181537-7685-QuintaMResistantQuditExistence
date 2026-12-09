@@ -24,6 +24,30 @@
           "value": "猜想询问每个容许的粒子损失阈值能否由纯态实现。同一个态必须适用于每一种丢失子系统的选择。"
         }
       },
+      "review": {
+        "boundary_cases": "For m = 0 the loss set at the first threshold is empty. For m = N − 2 the two thresholds retain two parties and one party, respectively. Normalization excludes dimension zero, and the cited construction is in dimension at least three.",
+        "correspondence": {
+          "conclusion": "For every admissible N,m there is a single normalized pure state that is initially entangled, stays entangled after every exact m-site loss and becomes fully separable after every exact (m + 1)-site loss.",
+          "correspondence": "The three conjuncts of IsMResistant are the definition's opening entanglement hypothesis and its two bullets. The existential state is outside both universal loss-set binders. The positive proposition expresses the existence asked for in Conjecture 1.",
+          "definitions": "Joint basis words are maps from party sites to local labels. The rank-one density is the outer product. The partial trace sums over lost labels. Full separability means a finite convex mixture of tensor products of positive semidefinite trace-one local matrices.",
+          "hypotheses": "The party count N is at least three and m is nonnegative with m + 2 ≤ N. All parties use a single finite local dimension that may depend on N and m. The witness is normalized.",
+          "reviewer": "site-review-e7PAjDMnGC14Nvw43FvNcnpQ58AuXu5nljbs9Z5jRR4",
+          "scope": "The pure qubit question, minimal local dimension, optimization and link-polynomial or mixed-state constructions have separate source locations. The target asks for a finite dimension and ordinary entanglement. It uses the nontrivial range N ≥ 3 and both loss endpoints.",
+          "source_statement": "Quinta, André, Burchardt and Życzkowski, arXiv:1908.10390v1, Section V, Conjecture 1 (p. 10), in its pure-state context (p. 8), using the Section III definition (p. 3) and the range discussed in Section VI (p. 10)."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the density, trace and separability operations using finite sums and products. TrureTuring is referenced separately in the proof relative to the frozen target.",
+        "domains": "N, m and d are natural numbers. Sites and local labels are Fin N and Fin d. A loss set is a Finset of sites and the remaining basis words are maps on its complement.",
+        "evidence": {
+          "audit_sha256": "344a45d159a508e3bcb9fe93d20044ceeb285039a720c71aedc156412a07f570",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f79c920d19d4cf32958020782901493fc631c1db793d327780f2dbf21116d76c"
+        },
+        "nonvacuity": "For every admitted pair both loss sets have feasible sizes. The finite sum of absolute squares excludes the zero vector. Entanglement rules out the normalized product state in dimension one.",
+        "preparer": "site-publication-466a5b6b62fd4e8e2bf24d4351f09d32c7dd7242",
+        "reviewer": "site-review-e7PAjDMnGC14Nvw43FvNcnpQ58AuXu5nljbs9Z5jRR4",
+        "source_sha256": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb",
+        "target_digest": "ad08f8fddeb9ee2dd34ad28a747bf9e3954380302425f6ce89905e15393e6068"
+      },
       "source": {
         "authors": [
           "Gonçalo M. Quinta",
@@ -37,7 +61,7 @@
         "revision": "466a5b6b62fd4e8e2bf24d4351f09d32c7dd7242",
         "sha256": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad08f8fddeb9ee2dd34ad28a747bf9e3954380302425f6ce89905e15393e6068"
     }
   }
