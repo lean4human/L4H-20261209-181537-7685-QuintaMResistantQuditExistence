@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Section III uses N = 3 as its first nontrivial size. Both m = 0 and m = N − 2 are included as stated in Section VI.",
+      "clause": "admissible-parameters",
+      "conclusion": "Each admissible pair must admit its own dimension and amplitudes satisfying normalization and all three resistance clauses.",
+      "definitions": "The party carrier Fin N has exactly N sites and m is the number of sites that are traced out.",
+      "dependencies": "Finite indexing and natural arithmetic are from Mathlib. Parameter admissibility is internal to the target.",
+      "hypotheses": "Natural-number m already enforces nonnegativity. The hypothesis m + 2 ≤ N gives precisely the upper bound m ≤ N − 2.",
+      "nonvacuity": "For every admitted m both loss sizes exist and m-loss leaves at least two sites, while (m + 1)-loss leaves at least one.",
+      "quantifiers": "The first two binders universally quantify natural numbers N and m, so both are chosen before the existence witnesses.",
+      "scope_and_credit": "This is the admissible range used by the original discussion and the fixed dossier. Conjecture 1 is due to Quinta, André, Burchardt and Życzkowski.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N ≥ 3, d = 0 gives an empty basis and fails normalization. At d = 1 every normalized state is fully separable.",
+      "clause": "pure-state-witness",
+      "conclusion": "A single unit vector induces the pure state used in all subsequent clauses for that pair of parameters.",
+      "definitions": "The basis of the N-fold tensor product is indexed by functions Fin N → Fin d, and ψ takes complex values on those basis words.",
+      "dependencies": "Mathlib supplies the finite sum and absolute-square operation. The existence witness is an obligation of the proposition.",
+      "hypotheses": "One finite local space is shared across all sites. The sum of Complex.normSq over all basis words must equal one.",
+      "nonvacuity": "The unit sum excludes zero and the all-zero amplitude function, and the witness is independent of the later choice of J.",
+      "quantifiers": "The two witnesses d and ψ occur after the universal parameters and before any quantification over lost sets.",
+      "scope_and_credit": "The opening of Section V fixes the pure-state context. Its larger-dimension discussion is met by the cited witness of dimension 2^(N+1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector would yield the zero matrix and is excluded by the unit sum. With J empty the density is unchanged.",
+      "clause": "pure-density-matrix",
+      "conclusion": "That same density matrix is tested initially and passed as the input to every later partial trace.",
+      "definitions": "The entry at x,y of vecMulVec ψ (star ψ) is ψ(x) times the complex conjugate of ψ(y), as in the outer product.",
+      "dependencies": "Mathlib supplies vecMulVec and complex star. The rank-one construction is defined in the frozen target.",
+      "hypotheses": "The normalization in the target makes the rank-one positive semidefinite matrix have trace one.",
+      "nonvacuity": "The outer product is determined by the amplitudes and cannot be chosen afresh for different reduced states.",
+      "quantifiers": "For the single chosen ψ the definition constructs a matrix indexed by every pair of joint basis words.",
+      "scope_and_credit": "Section V discusses a pure-state conjecture. The frozen mathematical reading spells out its standard density-matrix representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When J is empty there is one empty assignment and the marginal is the original matrix up to canonical basis identification.",
+      "clause": "loss-reduction",
+      "conclusion": "Summing those diagonal blocks gives the reduced matrix on the complement of J, with the correct row and column carriers.",
+      "definitions": "joinLocal combines an assignment on J with one on its complement and uses the same lost assignment on the two matrix indices.",
+      "dependencies": "The target defines its partial trace by a Mathlib matrix submatrix and finite summation. No choice of observational basis is assumed.",
+      "hypotheses": "J is a Finset of parties, so sites are distinct and every lost site belongs to the original finite site carrier.",
+      "nonvacuity": "Both loss cardinalities have actual finite subsets in the admissible range, so the trace operation is tested at both thresholds.",
+      "quantifiers": "For each chosen J and every pair of retained words, the sum runs over all assignments of local labels at the lost sites.",
+      "scope_and_credit": "Section III identifies discarding parties with partial trace and describes the operation as basis independent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization of weights rules out k = 0. A one-party density satisfies the definition with its single local factor.",
+      "clause": "full-separability",
+      "conclusion": "The target tests full separability by this decomposition and uses its logical negation for ordinary entanglement.",
+      "definitions": "DensityState requires positive semidefiniteness and trace one, and the product of local entries represents a tensor product in the joint basis.",
+      "dependencies": "Mathlib provides the matrix order, trace and complex products. The exact decomposition is stated in the frozen target.",
+      "hypotheses": "The real weights are nonnegative and sum to one. Factors are indexed by all sites still present in the matrix.",
+      "nonvacuity": "The product decomposition imposes substantive positivity, normalization and entrywise equality conditions at each threshold.",
+      "quantifiers": "There exist a finite number of terms, weights, and local factors. The displayed equality holds for every pair of matrix entries.",
+      "scope_and_credit": "Section III uses ordinary separation and the introduction calls the marginal completely separable. This agrees with the finite-dimensional dossier reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the succeeding loss clause is the same demand under canonical identification of the empty trace.",
+      "clause": "initial-entanglement",
+      "conclusion": "The first conjunct excludes a fully separable starting state before any partial trace.",
+      "definitions": "Initial entanglement is failure of full separability of rankOneDensity ψ on the entire set of parties.",
+      "dependencies": "It uses the same pure outer product and finite separability predicate defined in the frozen target.",
+      "hypotheses": "The initial matrix is valid because ψ is a unit complex vector on the original joint basis.",
+      "nonvacuity": "For m > 0 this clause is still explicit. It is an actual conjunct and is not conditioned on selecting a loss set.",
+      "quantifiers": "The initial clause is about the single ψ selected under the existence binders for each admissible pair.",
+      "scope_and_credit": "The opening words of the Section III definition explicitly require an entangled state of N parties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 0 this includes the empty loss set. For m = N − 2 the complement has two parties.",
+      "clause": "entanglement-at-m",
+      "conclusion": "Each such partial trace is non-fully-separable, expressing persistence of ordinary entanglement at the threshold.",
+      "definitions": "J.card is the number of traced-out parties. Entanglement of the complement means failure of full separability.",
+      "dependencies": "This clause directly composes the frozen partial trace and separability definitions without assuming a special state symmetry.",
+      "hypotheses": "The exact loss size in the implication is m, and the reduction uses the same rank-one initial density throughout.",
+      "nonvacuity": "The ambient set has N sites and m ≤ N − 2, so there is always a set to which this clause applies.",
+      "quantifiers": "The forall binder ranges over every finite set J of lost sites of the specified size for the already chosen ψ.",
+      "scope_and_credit": "This is the first bullet of Section III. It requires uniformity over choices of sites and ordinary entanglement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 0 this tests all one-site losses. At m = N − 2 the marginal has one site and is necessarily fully separable.",
+      "clause": "separability-at-m-plus-one",
+      "conclusion": "The target asserts a positive full-separability condition at the next loss threshold, in the direction stated in Section III.",
+      "definitions": "The predicate is full separability of the marginal on the remaining sites, with local factors on precisely those sites.",
+      "dependencies": "The reduction and convex-product predicate are in the target. Further traces of products use local trace-one normalization.",
+      "hypotheses": "The condition uses exact cardinality m + 1, which is within the finite number of sites by the admissibility bound.",
+      "nonvacuity": "Sets of size m + 1 always exist and leave at least one party. Larger losses preserve full separability by tracing product factors.",
+      "quantifiers": "Every J with cardinality m + 1 is tested against the same witness chosen before the loss sets are quantified.",
+      "scope_and_credit": "This is the second bullet of Section III. Section I also describes complete separability after one further removal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f79c920d19d4cf32958020782901493fc631c1db793d327780f2dbf21116d76c",
+  "repository": "lean4human/L4H-20261209-181537-7685-QuintaMResistantQuditExistence",
+  "reviewer_operation": "site-review-e7PAjDMnGC14Nvw43FvNcnpQ58AuXu5nljbs9Z5jRR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 and the Section V pure-state setting bind every admissible particle count and loss parameter before choosing a common finite local dimension and a normalized pure state. Section III gives the initial entanglement and both universal exact-loss thresholds. All three are explicit in the frozen prose and Lean predicate. Section VI gives the upper endpoint, with the first nontrivial system size taken from Section III. The initial and marginal density constructions and full separability supply the definitions used by those clauses. Section V.C Corollary 1 addresses a partial range, and Section VI(a)–(c) and the link questions have separate conclusions.",
+  "source_digest": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $N\\ge 3$ and every integer $0\\le m\\le N-2$",
+      "id": "admissible-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N m : ℕ, 3 ≤ N → m + 2 ≤ N →\n    ∃ (d : ℕ) (ψ : (Fin N → Fin d) → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite local dimension $d$ and a unit vector $|\\psi\\rangle\\in(\\mathbb{C}^{d})^{\\otimes N}$",
+      "id": "pure-state-witness",
+      "lean_fragment": "  ∀ N m : ℕ, 3 ≤ N → m + 2 ≤ N →\n    ∃ (d : ℕ) (ψ : (Fin N → Fin d) → ℂ),\n      (∑ x, Complex.normSq (ψ x)) = 1 ∧ QuintaEtAlConjecture1.IsMResistant m ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$ satisfies all three conditions?",
+      "id": "pure-density-matrix",
+      "lean_fragment": "/-- The matrix of the pure state given by the amplitude function. -/\nnoncomputable def QuintaEtAlConjecture1.rankOneDensity {n : Type*} [Fintype n]\n    (v : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec v (star v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial trace $\\operatorname{Tr}_{J}$ removes exactly the parties in $J$.",
+      "id": "loss-reduction",
+      "lean_fragment": "/-- Sum the diagonal blocks indexed by the first factor. -/\nnoncomputable def QuintaEtAlConjecture1.partialTraceFirst {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun i j => ∑ a, joint (a, i) (a, j)\n\n/-- Combine basis labels on lost and retained sites. -/\ndef QuintaEtAlConjecture1.joinLocal {V L : Type} [DecidableEq V] (J : Finset V)\n    (z : J → L) (x : {v : V // v ∉ J} → L) (v : V) : L :=\n  if h : v ∈ J then z ⟨v, h⟩ else x ⟨v, h⟩\n\n/-- Trace out exactly the sites in the loss set. -/\nnoncomputable def QuintaEtAlConjecture1.partialTraceLocal {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L]\n    (ρ : Matrix (V → L) (V → L) ℂ) (J : Finset V) :\n    Matrix ({v : V // v ∉ J} → L) ({v : V // v ∉ J} → L) ℂ :=\n  QuintaEtAlConjecture1.partialTraceFirst\n    (ρ.submatrix (fun q => QuintaEtAlConjecture1.joinLocal J q.1 q.2)\n      (fun q => QuintaEtAlConjecture1.joinLocal J q.1 q.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A reduced state is fully separable if it is a finite convex combination of tensor products of local positive semidefinite trace-one matrices.",
+      "id": "full-separability",
+      "lean_fragment": "/-- The matrix is a finite convex combination of products of local density states. -/\ndef QuintaEtAlConjecture1.IsFullySeparableLocal {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L]\n    (ρ : Matrix (V → L) (V → L) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → QuintaEtAlConjecture1.DensityState L),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies all three conditions?\n\n1. The initial state is entangled.",
+      "id": "initial-entanglement",
+      "lean_fragment": "/-- Initial entanglement and the two loss thresholds in § III. -/\ndef QuintaEtAlConjecture1.IsMResistant {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L] (m : ℕ) (ψ : (V → L) → ℂ) : Prop :=\n  (¬ QuintaEtAlConjecture1.IsFullySeparableLocal (QuintaEtAlConjecture1.rankOneDensity ψ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $J$ of $m$ parties, the reduced state $\\operatorname{Tr}_{J}(\\rho)$ is entangled.",
+      "id": "entanglement-at-m",
+      "lean_fragment": "  (∀ J : Finset V, J.card = m →\n    ¬ QuintaEtAlConjecture1.IsFullySeparableLocal\n      (QuintaEtAlConjecture1.partialTraceLocal (QuintaEtAlConjecture1.rankOneDensity ψ) J)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $J$ of $m+1$ parties, $\\operatorname{Tr}_{J}(\\rho)$ is fully separable.",
+      "id": "separability-at-m-plus-one",
+      "lean_fragment": "  (∀ J : Finset V, J.card = m + 1 →\n    QuintaEtAlConjecture1.IsFullySeparableLocal\n      (QuintaEtAlConjecture1.partialTraceLocal (QuintaEtAlConjecture1.rankOneDensity ψ) J))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-466a5b6b62fd4e8e2bf24d4351f09d32c7dd7242",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the normalized pure-state witness, the partial trace on a chosen subset and finite full separability as a precise Lean proposition for Conjecture 1.",
+      "credit": "Gonçalo M. Quinta, Rui André, Adam Burchardt and Karol Życzkowski posed Conjecture 1 in 2019. Their Corollary 1 supplies a partial range. TrureTuring's fixed MResistantQuditExistence.result gives the later full-range formal answer.",
+      "motivation": "Pure-state existence over the full admissible range asks whether one state for each loss parameter can retain entanglement for every loss of the prescribed size and become fully separable after one more loss.",
+      "statement": "For every integer $N\\ge 3$ and every integer $0\\le m\\le N-2$, does there exist a finite local dimension $d$ and a unit vector $|\\psi\\rangle\\in(\\mathbb{C}^{d})^{\\otimes N}$ whose density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$ satisfies all three conditions?\n\n1. The initial state is entangled.\n2. For every set $J$ of $m$ parties, the reduced state $\\operatorname{Tr}_{J}(\\rho)$ is entangled.\n3. For every set $J$ of $m+1$ parties, $\\operatorname{Tr}_{J}(\\rho)$ is fully separable.",
+      "title": "Existence of pure m-resistant qudit states (Quinta–André–Burchardt–Życzkowski, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "冻结目标把归一化纯态、指定丢失集合上的偏迹以及约化态的有限完全可分分解写为精确的 Lean 命题，以对应论文猜想 1。",
+      "credit": "Gonçalo M. Quinta、Rui André、Adam Burchardt 与 Karol Życzkowski 于 2019 年提出猜想 1。论文推论 1 覆盖部分参数，TrureTuring 固定声明 MResistantQuditExistence.result 给出后续全范围的形式化答案。",
+      "motivation": "猜想询问每组容许的粒子数和损失阈值是否都能由一个纯态实现。同一态须对每个恰好损失指定数量的集合保持纠缠，并在任意多损失一个子系统后完全可分。",
+      "statement": "对每个整数 $N\\ge 3$ 和每个满足 $0\\le m\\le N-2$ 的整数 $m$，是否存在有限局部维数 $d$ 与单位向量 $|\\psi\\rangle\\in(\\mathbb{C}^{d})^{\\otimes N}$，使其密度矩阵 $\\rho=|\\psi\\rangle\\langle\\psi|$ 同时满足以下三项？\n\n1. 初始态是纠缠态。\n2. 对任意由 $m$ 个子系统组成的集合 $J$，约化态 $\\operatorname{Tr}_{J}(\\rho)$ 都是纠缠态。\n3. 对任意由 $m+1$ 个子系统组成的集合 $J$，约化态 $\\operatorname{Tr}_{J}(\\rho)$ 都完全可分。",
+      "title": "纯多能级量子态的 m-抗损性存在问题（Quinta–André–Burchardt–Życzkowski 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181537-7685-QuintaMResistantQuditExistence",
+  "review_scope": {
+    "boundary_cases": "For m = 0 the loss set at the first threshold is empty. For m = N − 2 the two thresholds retain two parties and one party, respectively. Normalization excludes dimension zero, and the cited construction is in dimension at least three.",
+    "correspondence": {
+      "conclusion": "For every admissible N,m there is a single normalized pure state that is initially entangled, stays entangled after every exact m-site loss and becomes fully separable after every exact (m + 1)-site loss.",
+      "correspondence": "The three conjuncts of IsMResistant are the definition's opening entanglement hypothesis and its two bullets. The existential state is outside both universal loss-set binders. The positive proposition expresses the existence asked for in Conjecture 1.",
+      "definitions": "Joint basis words are maps from party sites to local labels. The rank-one density is the outer product. The partial trace sums over lost labels. Full separability means a finite convex mixture of tensor products of positive semidefinite trace-one local matrices.",
+      "hypotheses": "The party count N is at least three and m is nonnegative with m + 2 ≤ N. All parties use a single finite local dimension that may depend on N and m. The witness is normalized.",
+      "reviewer": "site-review-e7PAjDMnGC14Nvw43FvNcnpQ58AuXu5nljbs9Z5jRR4",
+      "scope": "The pure qubit question, minimal local dimension, optimization and link-polynomial or mixed-state constructions have separate source locations. The target asks for a finite dimension and ordinary entanglement. It uses the nontrivial range N ≥ 3 and both loss endpoints.",
+      "source_statement": "Quinta, André, Burchardt and Życzkowski, arXiv:1908.10390v1, Section V, Conjecture 1 (p. 10), in its pure-state context (p. 8), using the Section III definition (p. 3) and the range discussed in Section VI (p. 10)."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the density, trace and separability operations using finite sums and products. TrureTuring is referenced separately in the proof relative to the frozen target.",
+    "domains": "N, m and d are natural numbers. Sites and local labels are Fin N and Fin d. A loss set is a Finset of sites and the remaining basis words are maps on its complement.",
+    "nonvacuity": "For every admitted pair both loss sets have feasible sizes. The finite sum of absolute squares excludes the zero vector. Entanglement rules out the normalized product state in dimension one.",
+    "preparer": "site-publication-466a5b6b62fd4e8e2bf24d4351f09d32c7dd7242",
+    "reviewer": "site-review-e7PAjDMnGC14Nvw43FvNcnpQ58AuXu5nljbs9Z5jRR4",
+    "source_sha256": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb",
+    "target_digest": "ad08f8fddeb9ee2dd34ad28a747bf9e3954380302425f6ce89905e15393e6068"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gonçalo M. Quinta",
+      "Rui André",
+      "Adam Burchardt",
+      "Karol Życzkowski"
+    ],
+    "locator": "arXiv:1908.10390v1, § V, Conjecture 1, p. 10, left column directly above § VI. The definition of m-resistance is in § III, p. 3, right column. The pure-state context is in the opening of § V, p. 8, and the admissible range is stated in § VI, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Quinta, André, Burchardt and Życzkowski posed Conjecture 1. Their Corollary 1 constructs pure qudit examples for N ≥ 2(m + 1), and § IV.B gives additional pure qubit families. The fixed TrureTuring theorem proves pure-state existence over the full admissible range in D5.S3.Quantum.Entanglement.MResistantQuditExistence.result.",
+    "revision": "466a5b6b62fd4e8e2bf24d4351f09d32c7dd7242",
+    "sha256": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb"
+  },
+  "source_digest": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb",
+  "sources": {
+    "README.md": {
+      "sha256": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A positive semidefinite local density matrix of trace one. -/\ndef QuintaEtAlConjecture1.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- The matrix of the pure state given by the amplitude function. -/\nnoncomputable def QuintaEtAlConjecture1.rankOneDensity {n : Type*} [Fintype n]\n    (v : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec v (star v)\n\n/-- Sum the diagonal blocks indexed by the first factor. -/\nnoncomputable def QuintaEtAlConjecture1.partialTraceFirst {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun i j => ∑ a, joint (a, i) (a, j)\n\n/-- Combine basis labels on lost and retained sites. -/\ndef QuintaEtAlConjecture1.joinLocal {V L : Type} [DecidableEq V] (J : Finset V)\n    (z : J → L) (x : {v : V // v ∉ J} → L) (v : V) : L :=\n  if h : v ∈ J then z ⟨v, h⟩ else x ⟨v, h⟩\n\n/-- Trace out exactly the sites in the loss set. -/\nnoncomputable def QuintaEtAlConjecture1.partialTraceLocal {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L]\n    (ρ : Matrix (V → L) (V → L) ℂ) (J : Finset V) :\n    Matrix ({v : V // v ∉ J} → L) ({v : V // v ∉ J} → L) ℂ :=\n  QuintaEtAlConjecture1.partialTraceFirst\n    (ρ.submatrix (fun q => QuintaEtAlConjecture1.joinLocal J q.1 q.2)\n      (fun q => QuintaEtAlConjecture1.joinLocal J q.1 q.2))\n\n/-- The matrix is a finite convex combination of products of local density states. -/\ndef QuintaEtAlConjecture1.IsFullySeparableLocal {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L]\n    (ρ : Matrix (V → L) (V → L) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → QuintaEtAlConjecture1.DensityState L),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n\n/-- Initial entanglement and the two loss thresholds in § III. -/\ndef QuintaEtAlConjecture1.IsMResistant {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L] (m : ℕ) (ψ : (V → L) → ℂ) : Prop :=\n  (¬ QuintaEtAlConjecture1.IsFullySeparableLocal (QuintaEtAlConjecture1.rankOneDensity ψ)) ∧\n  (∀ J : Finset V, J.card = m →\n    ¬ QuintaEtAlConjecture1.IsFullySeparableLocal\n      (QuintaEtAlConjecture1.partialTraceLocal (QuintaEtAlConjecture1.rankOneDensity ψ) J)) ∧\n  (∀ J : Finset V, J.card = m + 1 →\n    QuintaEtAlConjecture1.IsFullySeparableLocal\n      (QuintaEtAlConjecture1.partialTraceLocal (QuintaEtAlConjecture1.rankOneDensity ψ) J))\n\n/-- Quinta–André–Burchardt–Życzkowski, arXiv:1908.10390v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N m : ℕ, 3 ≤ N → m + 2 ≤ N →\n    ∃ (d : ℕ) (ψ : (Fin N → Fin d) → ℂ),\n      (∑ x, Complex.normSq (ψ x)) = 1 ∧ QuintaEtAlConjecture1.IsMResistant m ψ\n",
+    "state": "preparing",
+    "target_digest": "ad08f8fddeb9ee2dd34ad28a747bf9e3954380302425f6ce89905e15393e6068"
+  },
+  "target_id": "proposition"
+}
