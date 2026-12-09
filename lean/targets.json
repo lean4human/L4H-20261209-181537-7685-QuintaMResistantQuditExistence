@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181537-7685-QuintaMResistantQuditExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $N\\ge 3$ and every integer $0\\le m\\le N-2$, does there exist a finite local dimension $d$ and a unit vector $|\\psi\\rangle\\in(\\mathbb{C}^{d})^{\\otimes N}$ whose density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$ satisfies all three conditions?\n\n1. The initial state is entangled.\n2. For every set $J$ of $m$ parties, the reduced state $\\operatorname{Tr}_{J}(\\rho)$ is entangled.\n3. For every set $J$ of $m+1$ parties, $\\operatorname{Tr}_{J}(\\rho)$ is fully separable.",
+          "title": "Existence of pure m-resistant qudit states (Quinta–André–Burchardt–Życzkowski, Conjecture 1)",
+          "value": "The conjecture asks whether every admissible particle-loss threshold can be realized by a pure state. The same state must work for every choice of the lost parties."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 3$ 和每个满足 $0\\le m\\le N-2$ 的整数 $m$，是否存在有限局部维数 $d$ 与单位向量 $|\\psi\\rangle\\in(\\mathbb{C}^{d})^{\\otimes N}$，使其密度矩阵 $\\rho=|\\psi\\rangle\\langle\\psi|$ 同时满足以下三项？\n\n1. 初始态是纠缠态。\n2. 对任意由 $m$ 个子系统组成的集合 $J$，约化态 $\\operatorname{Tr}_{J}(\\rho)$ 都是纠缠态。\n3. 对任意由 $m+1$ 个子系统组成的集合 $J$，约化态 $\\operatorname{Tr}_{J}(\\rho)$ 都完全可分。",
+          "title": "纯多能级量子态的 m-抗损性存在问题（Quinta–André–Burchardt–Życzkowski 猜想 1）",
+          "value": "猜想询问每个容许的粒子损失阈值能否由纯态实现。同一个态必须适用于每一种丢失子系统的选择。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gonçalo M. Quinta",
+          "Rui André",
+          "Adam Burchardt",
+          "Karol Życzkowski"
+        ],
+        "locator": "arXiv:1908.10390v1, § V, Conjecture 1, p. 10, left column directly above § VI. The definition of m-resistance is in § III, p. 3, right column. The pure-state context is in the opening of § V, p. 8, and the admissible range is stated in § VI, p. 10.",
+        "path": "README.md",
+        "prior_credit": "Quinta, André, Burchardt and Życzkowski posed Conjecture 1. Their Corollary 1 constructs pure qudit examples for N ≥ 2(m + 1), and § IV.B gives additional pure qubit families. The fixed TrureTuring theorem proves pure-state existence over the full admissible range in D5.S3.Quantum.Entanglement.MResistantQuditExistence.result.",
+        "revision": "466a5b6b62fd4e8e2bf24d4351f09d32c7dd7242",
+        "sha256": "0f41bf1bd3d4fb295e66dabfea9b47c5fd392853c92bbac2beba7a5527bdf3cb"
+      },
+      "state": "preparing",
+      "target_digest": "ad08f8fddeb9ee2dd34ad28a747bf9e3954380302425f6ce89905e15393e6068"
+    }
+  }
 }
